@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import NewsCard from '../components/NewsCard.astro';
 import { url } from '../utils';
 import { site } from '../site';
-import externalNews from '../data/external-news.json';
+import { inTheNewsItems } from '../news';
 import { getAllEvents, isUpcoming, formatEventDate } from '../events';
 
 // 首页只放最近 3 场即将举行的活动
@@ -20,7 +20,7 @@ const whircNews = (await getCollection('news')).map((entry) => ({
   external: false as const,
   source: undefined as string | undefined,
 }));
-const inTheNews = externalNews.map((item) => ({
+const inTheNews = inTheNewsItems.map((item) => ({
   title: item.title,
   date: new Date(item.date),
   image: item.image ?? undefined,

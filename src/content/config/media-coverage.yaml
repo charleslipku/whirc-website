@@ -1,0 +1,21 @@
+# ══════════════════════════════════════════════════════════════
+#  媒体报道（人工维护）—— 团队成员可直接在 GitHub 网页上编辑本文件
+#
+#  这里放外部媒体（非 UMD 站点）对 WHIRC 成员研究的报道。条目会和
+#  自动抓取的 UMD 新闻一起显示在 News 页「In The News」栏，按日期排序。
+#  自动抓取任务不会改动本文件。
+#
+#  每条字段：
+#    title    文章标题（照原文）
+#    link     原文链接
+#    date     发表日期，YYYY-MM-DD
+#    source   媒体名称，显示在卡片上
+#    excerpt  一两句简介（可选）
+#    image    配图 URL（可选；不填用默认图。避免直接引用对方网站的图片）
+# ══════════════════════════════════════════════════════════════
+
+- title: "Why So Many US Women Can't Get Postpartum Mental Health Care"
+  link: "https://www.usnews.com/news/health-news/articles/2026-11-24/why-so-many-us-women-cant-get-postpartum-mental-health-care"
+  date: "2026-11-24"
+  source: "U.S. News & World Report"
+  excerpt: "National coverage of the School of Public Health study by Rebecca Gourevitch and Marie Thoma finding that many postpartum women who need mental health care don't receive it."

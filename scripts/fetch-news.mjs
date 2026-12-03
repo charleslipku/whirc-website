@@ -7,6 +7,7 @@
  * 运行方式：npm run fetch-news（GitHub Actions 每日定时执行）
  */
 import { readFile, writeFile } from 'node:fs/promises';
+import { dedupeStories } from './news-dedupe.mjs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
@@ -390,7 +391,7 @@ async function main() {
   // 同一篇报道常被 Maryland Today 与院系站点在相邻日期各发一次（标题相同、日期差一天），
   // 归档内再按标题去重一次，保留较新的一条
   const seenMergedTitle = new Set();
-  const merged = [...byLink.values()]
+  const merged = dedupeStories([...byLink.values()]
     // 日期相同再按链接排，保证每日运行结果稳定（否则会产生只有顺序变化的空提交）
     .sort((a, b) => (a.date === b.date ? a.link.localeCompare(b.link) : a.date < b.date ? 1 : -1))
     .filter((n) => {
@@ -398,7 +399,8 @@ async function main() {
       if (seenMergedTitle.has(key)) return false;
       seenMergedTitle.add(key);
       return true;
-    })
+    }))
+    // 标题措辞不同的同一报道（Maryland Today 与院系站点各发一次）也只留一条，见 news-dedupe.mjs
     .slice(0, maxItems);
 
   await writeFile(OUTPUT_PATH, `${JSON.stringify(merged, null, 2)}\n`);

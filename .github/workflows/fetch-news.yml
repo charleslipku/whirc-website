@@ -8,6 +8,9 @@ on:
 
 permissions:
   contents: write
+  # 用 GITHUB_TOKEN 推送的提交不会触发 deploy.yml 的 push 事件，
+  # 所以有新数据时由本工作流显式调用部署（workflow_dispatch 不受此限制）。
+  actions: write
 
 jobs:
   fetch:
@@ -22,6 +25,7 @@ jobs:
       - run: npm run fetch-news
       - run: npm run fetch-events
       - name: Commit if changed
+        id: commit
         run: |
           if git diff --quiet src/data/external-news.json src/data/calendar-events.json; then
             echo "No new news or events."
@@ -32,3 +36,10 @@ jobs:
           git add src/data/external-news.json src/data/calendar-events.json
           git commit -m "chore(data): auto-update news feed and calendar events"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Trigger deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
+

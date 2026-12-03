@@ -3,12 +3,12 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import { url } from '../../utils';
-import externalNews from '../../data/external-news.json';
+import { inTheNewsItems } from '../../news';
 
 const whircNews = (await getCollection('news')).sort(
   (a, b) => +b.data.date - +a.data.date
 );
-const inTheNews = [...externalNews].sort((a, b) => +new Date(b.date) - +new Date(a.date));
+const inTheNews = inTheNewsItems;
 ---
 
 <Base title="News" description="WHIRC news and University of Maryland coverage of women's health research.">
@@ -41,8 +41,9 @@ const inTheNews = [...externalNews].sort((a, b) => +new Date(b.date) - +new Date
     <div class="container">
       <h2 class="section-heading">In The News</h2>
       <p class="section-sub">
-        Women's-health coverage automatically curated from University of
-        Maryland news sources. Each story links to the original article.
+        Women's-health coverage from University of Maryland news sources,
+        plus national media coverage of WHIRC research. Each story links to
+        the original article.
       </p>
       {inTheNews.length === 0 ? (
         <p class="empty">No stories matched yet — the news feed updates daily.</p>
